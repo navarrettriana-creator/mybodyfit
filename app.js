@@ -86,6 +86,7 @@ function morph(to, p) { // anima la figura grande desde el último peso visto
 }
 
 // ---- guardado: base de datos privada del usuario o, si no hay, este navegador ----
+const VERSION = 7; // igual que CACHE en sw.js
 const APP = !window.claude; // app independiente, fuera de Claude
 let docs = {}, col = null, queue = Promise.resolve();
 const merge = (a, b) => { const r = {...a}; for (const k in b) r[k] = b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(r[k] && typeof r[k] === 'object' ? r[k] : {}, b[k]) : b[k]; return r; };
@@ -355,7 +356,15 @@ async function saveFile() {
 let prompt = null;
 function pwa() {
   if (!APP) return;
-  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && isSecureContext) {
+    // Al llegar una versión nueva se recarga sola, en cuanto no haya nada a medio escribir.
+    const sw = navigator.serviceWorker, had = !!sw.controller; let fresh = false;
+    const apply = () => { if (fresh && !document.querySelector('dialog[open]') && !formDirty && (prof() || !$('fprof'))) { fresh = false; location.reload(); } };
+    sw.addEventListener('controllerchange', () => { if (had) { fresh = true; apply(); } });
+    for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => setTimeout(apply, 300));
+    sw.register('sw.js', {updateViaCache: 'none'}).then(r => document.addEventListener('visibilitychange', () => { apply(); if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
+  }
+  $('ver').textContent = `Versión ${VERSION}`;
   const inside = matchMedia('(display-mode:standalone)').matches || navigator.standalone; $('inst').hidden = !!inside;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; });
   addEventListener('appinstalled', () => $('inst').hidden = true);
