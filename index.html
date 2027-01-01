@@ -6,7 +6,7 @@
 <title>Mybodyfit</title>
 <meta name="claude:search" content="Aplicación en español de control de peso y contador de calorías. Se apuntan comidas escribiéndolas con tus palabras, el ejercicio y el peso; al cerrar el día sale en rojo, verde o amarillo, con calendario y balance semanal. Una figura dibujada cambia con el peso. Diario de dieta, calorie tracker, macros, IMC.">
 <!--pwa-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://world.openfoodfacts.org; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/v2-192.png">
@@ -47,7 +47,7 @@ nav a[aria-current]{background:var(--soft);color:var(--act)}
 .hero.red{background:var(--red)}.hero.green{background:var(--green)}.hero.yellow{background:var(--yel);color:#211a00}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:end;padding-top:18px}
 .hero .say{align-self:center;padding-bottom:26px;display:grid;gap:14px;justify-items:start}
-.fig{display:flex;justify-content:center;height:100%}.fig img{display:block;height:100%;width:100%;object-fit:contain;object-position:bottom}.hero .fig{height:clamp(300px,42vw,430px);margin-inline:-14px}
+.fig{display:flex;justify-content:center;height:100%}.fig img{display:block;height:100%;width:100%;object-fit:contain;object-position:bottom}.hero{overflow-x:clip}.hero .fig{height:clamp(300px,42vw,430px);margin-inline:-14px}
 .hero p{font-size:17px}
 .hero .big{font-size:clamp(52px,11vw,92px);font-weight:800;line-height:.95;letter-spacing:-.03em}
 .hero .big small{display:block;font-size:17px;color:inherit;letter-spacing:0;font-weight:600;line-height:1.4;margin-top:8px}
@@ -96,6 +96,7 @@ dialog form{gap:14px}
 .ing .n{display:flex;gap:6px}.ing .v{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ing .v label{font-size:13px}.ing .v input{padding-inline:6px}
 .tot{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}.tot b{font-size:26px}
 #shot{width:100%;max-height:220px;object-fit:cover;border-radius:14px}
+.cam{position:relative;background:#0a0c1c;border-radius:14px;overflow:hidden;height:min(260px,38dvh)}.cam[hidden]{display:none}.cam video{width:100%;height:100%;object-fit:cover;display:block}.cam i{position:absolute;inset:22% 10%;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 999px #0a0c1c66}
 .msg{padding:10px 14px;border-radius:12px;background:var(--soft)}.msg.warn{background:var(--yel);color:#211a00}
 .chips{display:flex;gap:6px;overflow-x:auto}.chips button{flex:none;font-size:14px}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;display:flex;align-items:center;gap:10px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:none;color:inherit;text-decoration:underline}
@@ -119,13 +120,23 @@ dialog form{gap:14px}
 <label>Momento del día<select id="fmeal"></select></label>
 <div class="row" id="photorow" hidden><button type="button" data-a="cam">Hacer foto</button><button type="button" data-a="gal">Elegir foto</button></div>
 <img id="shot" alt="Foto del plato" hidden>
-<div><label><span id="asklbl">¿Qué has comido?</span><textarea id="fnote" rows="3" maxlength="600" enterkeyhint="done" placeholder="Ej.: dos huevos fritos con patatas fritas, 50 g de pan y una cerveza"></textarea></label><button type="button" class="pri" data-a="calc" id="askbtn" style="margin-top:8px">Calcular calorías</button></div>
+<div><label><span id="asklbl">¿Qué has comido?</span><textarea id="fnote" rows="3" maxlength="600" enterkeyhint="done" placeholder="Ej.: dos huevos fritos con patatas fritas, 50 g de pan y una cerveza"></textarea></label><button type="button" class="pri" data-a="calc" id="askbtn" style="margin-top:8px">Calcular calorías</button> <button type="button" data-a="scan" id="scanbtn" style="margin-top:8px" hidden>Escanear código</button></div>
 <p id="fmsg" class="msg" role="status" hidden></p>
 <div id="recent"><p class="mut">Repetir algo reciente</p><div class="chips"></div></div>
 <div><div id="ings"></div><button type="button" class="txt" data-a="adding">+ Añadir ingrediente a mano</button></div>
 <datalist id="foods"></datalist>
 <div class="tot" aria-live="polite"><span>Total del plato</span><b id="ftot">0 kcal</b><span id="fmac" class="mut"></span></div>
 <button class="pri" id="fsave">Guardar</button>
+</form></dialog>
+
+<dialog id="dscan" aria-labelledby="sctitle"><form id="fscan" class="stack" novalidate>
+<div class="top"><h2 id="sctitle">Escanear código de barras</h2><button type="button" class="x" data-a="closescan" aria-label="Cerrar">×</button></div>
+<div class="cam" id="camwrap"><video id="scanv" muted playsinline autoplay aria-label="Imagen de la cámara"></video><i></i></div>
+<p id="scmsg" class="msg" role="status"></p>
+<button type="button" data-a="rescan" id="rescan" hidden>Escanear otra vez</button>
+<label>O escribe los números del código<input id="scode" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Ej.: 8410000000000"></label>
+<button class="pri">Buscar producto</button>
+<p class="mut">Los datos vienen de <a href="https://es.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, una base abierta hecha por voluntarios. Compáralos con la etiqueta. Solo se envía el número del código.</p>
 </form></dialog>
 
 <dialog id="dact" aria-labelledby="atitle"><form id="fact" method="dialog">
@@ -155,6 +166,9 @@ dialog form{gap:14px}
 <dialog id="dinst" aria-labelledby="ititle"><div class="stack"><div class="top"><h2 id="ititle">Instalar Mybodyfit</h2><button type="button" class="x" data-a="closeinst" aria-label="Cerrar">×</button></div>
 <p><b>iPhone:</b> en Safari, toca Compartir y luego «Añadir a pantalla de inicio».</p><p><b>Android:</b> en Chrome, toca los tres puntos y luego «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div></dialog>
 
+<!--pwa-->
+<script src="escaner.js"></script>
+<!--/pwa-->
 <script src="alimentos.js"></script>
 <script src="app.js"></script>
 </body>

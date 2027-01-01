@@ -232,7 +232,7 @@ const blank = () => ({n: '', q: 0, k: 0, p: 0, h: 0, g: 0});
 function openFood(o = {}) {
   stopAsk(); setShot(null);
   D = {date: cur(), m: nowMeal(), id: null, n: '', items: [blank()], ...o};
-  $('ftitle').textContent = D.id ? 'Corregir comida' : 'Añadir comida'; $('fnote').value = o.note || ''; calcText = ''; fmsg(''); $('photorow').hidden = !canPhoto;
+  $('ftitle').textContent = D.id ? 'Corregir comida' : 'Añadir comida'; $('fnote').value = o.note || ''; calcText = ''; fmsg(''); $('photorow').hidden = !canPhoto; $('scanbtn').hidden = !APP;
   $('fmeal').innerHTML = Object.entries(MEALS).map(([k, n]) => `<option value="${k}" ${k === D.m ? 'selected' : ''}>${n}</option>`).join('');
   const seen = new Map(); for (const k of Object.keys(docs).filter(k => k[0] === 'd').sort().reverse().slice(0, 30)) for (const f of list(docs[k].foods).reverse()) if (!seen.has(f.n) && seen.size < 10) seen.set(f.n, f);
   const rec = [...seen.values()]; $('recent').hidden = !rec.length || !!D.id;
@@ -287,8 +287,29 @@ function calc() {
   const txt = $('fnote').value.trim(); if (!txt) return fmsg('Escribe qué has comido.', true);
   const {items, no} = leer(txt); calcText = txt;
   if (!items.length) return fmsg(`No conozco ${no.length ? `«${no.join('», «')}»` : 'esa comida'}. Prueba con otro nombre o apunta abajo sus calorías.`, true);
-  D.items = [...items, ...no.map(n => ({...blank(), n}))]; D.n = ''; drawItems();
+  D.items = [...D.items.filter(i => i.sc), ...items, ...no.map(n => ({...blank(), n}))]; D.n = ''; drawItems();
   no.length ? fmsg(`No conozco «${no.join('», «')}» y no está sumado. Escribe abajo sus calorías o quítalo.`, true) : fmsg('Calculado. Si no has dicho la cantidad, he puesto una ración normal: cambia los gramos si no cuadran.');
+}
+
+// ---- código de barras (solo en la app instalada) ----
+const SCERR = {denied: 'No hay permiso para usar la cámara. Actívalo en los ajustes del navegador o escribe los números.', no_camera: 'No se ha podido abrir la cámara. Escribe los números del código.', unknown: 'Ese producto no está en la base de datos. Cierra esta ventana y apúntalo con los datos de la etiqueta.', offline: 'No hay conexión. Para buscar un producto nuevo hace falta internet.', busy: 'La base de datos no responde ahora. Prueba dentro de un minuto.'};
+let scan = null;
+function scmsg(t, warn) { const e = $('scmsg'); e.className = 'msg' + (warn ? ' warn' : ''); e.textContent = t; }
+function camera() {
+  $('camwrap').hidden = false; $('rescan').hidden = true; scmsg('Pon el código dentro del recuadro, con buena luz.');
+  escaner.start($('scanv'), lookup).catch(e => { $('camwrap').hidden = true; scmsg(SCERR[e?.code] || SCERR.no_camera, true); });
+}
+function openScan() { $('scode').value = ''; $('dscan').showModal(); camera(); }
+async function lookup(code) {
+  escaner.stop(); scan?.abort(); const c = scan = new AbortController();
+  $('camwrap').hidden = true; $('rescan').hidden = false; $('scode').value = code; scmsg('Buscando el producto…');
+  try {
+    const f = await escaner.product(code, c.signal); if (scan !== c || !D) return;
+    const i = {n: f.n, q: f.q, sc: 1}; for (const x of 'kphg') i[x] = f[x] * f.q / 100;
+    D.items = [...D.items.filter(x => x.n || x.k), i]; D.n = ''; drawItems(); $('dscan').close();
+    fmsg(`${f.n}: ${f0(f.k)} kcal por cada 100 g. He puesto ${f.s ? `una ración de ${show(f.q)} g` : '100 g'}: cambia el peso por lo que has tomado.`);
+    const q = $(`i${D.items.length - 1}-q`); q.focus(); q.select();
+  } catch (e) { if (scan === c && e?.code !== 'cancelled') scmsg(e?.code === 'no_kcal' ? `He encontrado «${e.n}», pero sin calorías. Cierra esta ventana y apúntalo con los datos de la etiqueta.` : SCERR[e?.code] || SCERR.busy, true); }
 }
 
 // ---- ejercicio y peso ----
@@ -367,6 +388,7 @@ const DO = {
   close: () => { saveDay(cur(), {closed: true}); scrollTo({top: 0}); $('verdict')?.focus({preventScroll: true}); },
   reopen: () => saveDay(cur(), {closed: false}),
   photo: () => $('cam').click(), cam: () => $('cam').click(), gal: () => $('gal').click(),
+  scan: openScan, rescan: camera, closescan: () => $('dscan').close(),
   addfood: e => openFood(e.dataset.m ? {m: e.dataset.m} : {}),
   edfood: e => { const f = docs['d' + cur()]?.foods?.[e.dataset.id]; if (f) openFood({...structuredClone(f), id: e.dataset.id, items: structuredClone(f.items || [f])}); },
   rmfood: e => remove('foods', e.dataset.id), rmact: e => remove('acts', e.dataset.id),
@@ -389,6 +411,8 @@ function start(hot = {}) {
   $('fnote').oninput = () => { if (calcText && $('fnote').value.trim() !== calcText) fmsg('Has cambiado el texto. Pulsa Calcular para actualizar la cuenta.', true); };
   $('dfood').onclose = () => { stopAsk(); setShot(null); D = null; };
   $('cam').onchange = $('gal').onchange = picked;
+  $('dscan').onclose = () => { if (APP) escaner.stop(); scan?.abort(); scan = null; $('scanv').srcObject = null; };
+  $('fscan').onsubmit = e => { e.preventDefault(); const c = $('scode').value.replace(/\D/g, ''); escaner.valid(c) ? lookup(c) : scmsg('Revisa los números: tienen que ser los 8, 12 o 13 que hay debajo de las barras.', true); };
   $('ffood').onsubmit = e => {
     const t = sumItems(); if (!(t.k > 0) || ctl) return e.preventDefault();
     const items = D.items.filter(i => i.k || i.n).map(i => ({n: i.n.trim() || 'Alimento', q: r1(i.q), k: r1(i.k), p: r1(i.p), h: r1(i.h), g: r1(i.g)}));
@@ -417,7 +441,7 @@ function start(hot = {}) {
     if (!was) { location.hash === '#hoy' ? route() : location.hash = 'hoy'; } else toast('Perfil guardado.');
   });
   addEventListener('hashchange', route);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); else if (APP && $('dscan').open) $('dscan').close(); });
   setInterval(render, 60000); // cambio de día con la app abierta
   // Si se publica una versión nueva con algo a medio escribir, se recupera.
   window.claude?.hot?.snapshot?.(() => ({date: V.date, month: V.month, food: $('dfood').open ? {...D, items: D.items.map(({b, ...i}) => i), note: $('fnote').value} : null, form: formDirty && $('fprof') ? [...new FormData($('fprof'))] : null}));
