@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mybodyfit</title>
-<meta name="claude:search" content="Aplicación en español de control de peso y contador de calorías. Se apuntan comidas con una foto o a mano, el ejercicio y el peso; al cerrar el día sale en rojo, verde o amarillo, con calendario y balance semanal. Una figura dibujada cambia con el peso. Diario de dieta, calorie tracker, macros, IMC.">
+<meta name="claude:search" content="Aplicación en español de control de peso y contador de calorías. Se apuntan comidas escribiéndolas con tus palabras, el ejercicio y el peso; al cerrar el día sale en rojo, verde o amarillo, con calendario y balance semanal. Una figura dibujada cambia con el peso. Diario de dieta, calorie tracker, macros, IMC.">
 <!--pwa-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.anthropic.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/192.png">
@@ -25,14 +25,14 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:24px;line-height:1.15;font-weight:800}h3{font-size:17px;font-weight:800}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:8px 16px;background:var(--soft);font-weight:600}
 button:disabled{opacity:.45;cursor:default}
 .pri{background:var(--brand);color:#fff}.txt{background:none;color:var(--act);padding-inline:8px}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .hero :focus-visible{outline-color:currentColor}
-input,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px}
-label{display:block;font-weight:600;font-size:15px}label input,label select{margin-top:4px;font-weight:400}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px}
+label{display:block;font-weight:600;font-size:15px}textarea{display:block;resize:vertical}label input,label select,label textarea{margin-top:4px;font-weight:400}
 small,.mut{color:var(--mut);font-size:14px}
 [hidden]{display:none!important}
 .wrap{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
@@ -117,10 +117,10 @@ dialog form{gap:14px}
 <dialog id="dfood" aria-labelledby="ftitle"><form id="ffood" method="dialog">
 <div class="top"><h2 id="ftitle">Añadir comida</h2><button type="button" class="x" data-a="closefood" aria-label="Cerrar">×</button></div>
 <label>Momento del día<select id="fmeal"></select></label>
-<div class="row" id="photorow"><button type="button" class="pri" data-a="cam">Hacer foto</button><button type="button" data-a="gal">Elegir foto</button></div>
+<div class="row" id="photorow" hidden><button type="button" data-a="cam">Hacer foto</button><button type="button" data-a="gal">Elegir foto</button></div>
 <img id="shot" alt="Foto del plato" hidden>
+<div><label><span id="asklbl">¿Qué has comido?</span><textarea id="fnote" rows="3" maxlength="600" enterkeyhint="done" placeholder="Ej.: dos huevos fritos con patatas fritas, 50 g de pan y una cerveza"></textarea></label><button type="button" class="pri" data-a="calc" id="askbtn" style="margin-top:8px">Calcular calorías</button></div>
 <p id="fmsg" class="msg" role="status" hidden></p>
-<div id="askrow"><label><span id="asklbl">O descríbelo y se calcula solo</span><input id="fnote" maxlength="400" placeholder="Ej.: lentejas con chorizo, 300 g"></label><button type="button" data-a="ask" id="askbtn" style="margin-top:8px">Calcular</button></div>
 <div id="recent"><p class="mut">Repetir algo reciente</p><div class="chips"></div></div>
 <div><div id="ings"></div><button type="button" class="txt" data-a="adding">+ Añadir ingrediente a mano</button></div>
 <datalist id="foods"></datalist>
@@ -143,13 +143,7 @@ dialog form{gap:14px}
 <button class="pri">Guardar</button></form></dialog>
 
 <dialog id="dset" aria-labelledby="stitle"><div class="stack" style="gap:20px">
-<div class="top"><h2 id="stitle">Fotos y copia de seguridad</h2><button type="button" class="x" data-a="closeset" aria-label="Cerrar">×</button></div>
-<form id="fkey" class="stack" hidden><h3>Calorías con una foto</h3>
-<p>Necesitas una clave de la API de Claude, que se paga aparte según el uso. Créala en <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> y ponle un límite de gasto mensual.</p>
-<label>Clave de la API<input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
-<div class="row"><button class="pri">Activar fotos</button><button type="button" data-a="rmkey" id="rmkey" hidden>Quitar clave</button></div>
-<p class="mut">Se guarda solo en este móvil y no entra en la copia de seguridad. Las fotos se envían a Anthropic para analizarlas.</p>
-<p class="msg" id="keymsg" role="status" hidden></p></form>
+<div class="top"><h2 id="stitle">Copia de seguridad</h2><button type="button" class="x" data-a="closeset" aria-label="Cerrar">×</button></div>
 <section class="stack"><h3>Llevarte tus datos</h3>
 <div class="row"><button type="button" class="pri" data-a="savefile" id="savefile" hidden>Guardar copia en un archivo</button><button type="button" data-a="copy">Copiar mis datos</button></div></section>
 <form id="frest" class="stack"><h3>Recuperar una copia</h3>
@@ -161,6 +155,7 @@ dialog form{gap:14px}
 <dialog id="dinst" aria-labelledby="ititle"><div class="stack"><div class="top"><h2 id="ititle">Instalar Mybodyfit</h2><button type="button" class="x" data-a="closeinst" aria-label="Cerrar">×</button></div>
 <p><b>iPhone:</b> en Safari, toca Compartir y luego «Añadir a pantalla de inicio».</p><p><b>Android:</b> en Chrome, toca los tres puntos y luego «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div></dialog>
 
+<script src="alimentos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

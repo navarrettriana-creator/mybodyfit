@@ -28,56 +28,6 @@ const GOALS = {perder: 'Perder peso', mantener: 'Mantenerme', ganar: 'Ganar peso
 const SPLITS = {'Equilibrado': [25, 45, 30], 'Más proteína': [30, 40, 30], 'Menos hidratos': [30, 25, 45]};
 // Valores MET aproximados del Compendium of Physical Activities
 const ACTS = [['Caminar tranquilo', 3], ['Caminar rápido', 4.3], ['Correr', 9], ['Bicicleta', 7], ['Bicicleta estática', 6.8], ['Nadar', 6], ['Pesas', 4.5], ['Yoga', 2.5], ['Pilates', 3], ['Baile', 5], ['Elíptica', 5], ['Fútbol', 7], ['Pádel o tenis', 6.5], ['Baloncesto', 6.5], ['Senderismo', 6], ['Tareas de casa', 3], ['Otra', 4]];
-// nombre|kcal|proteínas|hidratos|grasas por 100 g|ración en g (valores medios orientativos)
-const FOODS = `Aceite de oliva|884|0|0|100|10
-Aguacate|160|2|8.5|14.7|80
-Almendras|579|21|22|50|25
-Arroz blanco cocido|130|2.7|28|0.3|180
-Atún en aceite escurrido|198|29|0|8|60
-Azúcar|400|0|100|0|8
-Brócoli cocido|35|2.4|7|0.4|150
-Café con leche|38|2|3|2|200
-Calabacín|17|1.2|3.1|0.3|200
-Cerveza|43|0.5|3.6|0|330
-Chocolate negro|560|7|46|39|20
-Chorizo|455|24|2|38|30
-Croquetas|240|8|22|13|120
-Ensalada verde sin aliñar|17|1.2|3|0.2|120
-Espaguetis cocidos|158|5.8|31|0.9|200
-Filete de ternera|190|27|0|9|150
-Galletas|470|6.5|68|19|30
-Garbanzos cocidos|164|8.9|27|2.6|200
-Gazpacho|45|0.8|3.5|3|250
-Huevo cocido|155|13|1.1|11|60
-Huevo frito|196|14|0.8|15|60
-Jamón serrano|240|31|0|13|40
-Jamón york|110|18|1.5|3.5|40
-Leche desnatada|35|3.4|5|0.1|200
-Leche entera|62|3.2|4.7|3.5|200
-Leche semidesnatada|46|3.3|4.8|1.6|200
-Lentejas cocidas|116|9|20|0.4|200
-Manzana|52|0.3|14|0.2|180
-Merluza a la plancha|90|18|0|2|150
-Naranja|47|0.9|12|0.1|180
-Nueces|654|15|14|65|25
-Paella mixta|155|8|19|5|300
-Pan blanco|265|9|49|3.2|50
-Pan integral|247|13|41|3.4|50
-Patatas cocidas|87|1.9|20|0.1|200
-Patatas fritas|312|3.4|41|15|120
-Pechuga de pollo a la plancha|165|31|0|3.6|150
-Pizza|266|11|33|10|250
-Plátano|89|1.1|23|0.3|120
-Queso curado|400|25|1|33|30
-Queso fresco|175|12|3|13|60
-Refresco de cola|42|0|10.6|0|330
-Salmón a la plancha|206|22|0|13|150
-Tomate|18|0.9|3.9|0.2|150
-Tortilla de patatas|195|6.5|13|13|150
-Vino tinto|85|0.1|2.6|0|150
-Yogur natural|61|3.5|4.7|3.3|125
-Yogur griego|97|9|3.6|5|125`.split('\n').map(l => { const [n, k, p, h, g, r] = l.split('|'); return {n, k: +k, p: +p, h: +h, g: +g, r: +r}; });
-
 // ---- cálculos ----
 const prof = () => docs.perfil;
 const bmi = (kg, cm) => kg / (cm / 100) ** 2;
@@ -171,15 +121,13 @@ async function open() {
     docs = o; ready();
   }, () => { clearTimeout(timer); note('Se ha perdido la conexión con tus datos. Vuelve a abrir la app para seguir apuntando.'); });
 }
-let ask = null; // función para preguntar a Claude; null si aquí no se puede
-const getKey = () => { try { return localStorage.getItem('mybodyfit-clave') || ''; } catch { return ''; } };
+// Las fotos solo existen dentro de Claude, con la cuenta de quien la usa. La app instalada no llama a ningún servicio.
+let ask = null, canPhoto = false;
 async function openAI() {
-  if (APP) { const k = getKey(); ask = k ? {json: async (p, o) => (await import('./ia.js')).json(k, p, o)} : null; canPhoto = !!k; render(); return; }
   const s = await window.claude?.use?.('sample').catch(() => null);
   const l = s && await s.limits().catch(() => null);
-  ask = s || null; canPhoto = !!l?.images; render();
+  if (l?.images) { ask = s; canPhoto = true; render(); }
 }
-let canPhoto = false;
 
 // ---- vistas ----
 const V = {tab: 'hoy', date: null, month: null};
@@ -209,7 +157,7 @@ function vDay(p) {
   return `<section class="hero ${s.c}"><div class="wrap"><div class="daynav"><button data-a="day" data-n="-1" aria-label="Día anterior">‹</button><span>${isT ? 'Hoy, ' : ''}${fd(date, {weekday: 'long', day: 'numeric', month: 'long'})}</span><button data-a="day" data-n="1" aria-label="Día siguiente" ${isT ? 'disabled' : ''}>›</button></div><div class="say">
 ${s.closed ? `<h1 id="verdict" tabindex="-1">${verdict}</h1><p>Has comido ${f0(s.eat)} kcal${s.burn ? `, menos ${f0(s.burn)} de ejercicio son ${nf(s.eat - s.burn)}. Necesitabas ${f0(s.need - s.burn)}.` : ` y necesitabas ${f0(s.need)}.`}${s.c === 'yellow' ? ' Si te falta algo por apuntar, añádelo. Comer tan poco a menudo no es buena idea.' : ''}</p>`
   : `<div class="big">${nf(s.eat - s.burn)}<small>kcal de ${f0(s.need - s.burn)}</small></div>${s.burn ? `<p><b>${f0(s.eat)}</b> comidas − <b>${f0(s.burn)}</b> ejercicio</p>` : ''}<div class="bar"><i style="width:${clamp((s.eat - s.burn) / (s.need - s.burn) * 100, 0, 100)}%"></i></div><p>${left >= 0 ? `Te quedan ${f0(left)} kcal` : `Llevas ${f0(-left)} kcal de más`}</p>`}
-<div class="row">${canPhoto ? '<button data-a="photo">Hacer foto del plato</button>' : '<button data-a="addfood">Añadir comida</button>'}<button class="ghost" data-a="addact">Restar ejercicio</button>${isT && s.closed ? '<button class="ghost" data-a="reopen">Reabrir el día</button>' : ''}</div>
+<div class="row"><button data-a="addfood">Escribir lo que he comido</button>${canPhoto ? '<button class="ghost" data-a="photo">Hacer foto</button>' : ''}<button class="ghost" data-a="addact">Restar ejercicio</button>${isT && s.closed ? '<button class="ghost" data-a="reopen">Reabrir el día</button>' : ''}</div>
 </div>${fig(shown ?? b, p, 1)}</div></section>
 <div class="wrap"><div class="mac">${[['Proteínas', s.t.p], ['Hidratos', s.t.h], ['Grasas', s.t.g]].map(([n, v], i) => `<div>${n}<b>${f0(v)} g</b><small>de ${f0(tg[i])} g</small><div class="bar"><i style="width:${clamp(v / tg[i] * 100, 0, 100)}%"></i></div></div>`).join('')}</div>
 <div class="cols"><section><h2 style="margin-bottom:12px">Comidas</h2>
@@ -258,7 +206,7 @@ ${seg('obj', GOALS, q.obj, 'Tu objetivo')}
 <div class="g3">${inp('mp', 'Proteínas', mac[0])}${inp('mh', 'Hidratos', mac[1])}${inp('mg', 'Grasas', mac[2])}</div></fieldset>
 <p class="msg warn" id="perr" role="alert" hidden></p>
 <button class="pri">${p ? 'Guardar cambios' : 'Empezar'}</button>
-${p ? `<button type="button" data-a="settings">${APP ? 'Fotos y copia de seguridad' : 'Copia de seguridad'}</button>` : '<button type="button" class="txt" data-a="settings">Ya tengo una copia de mis datos</button>'}
+${p ? `<button type="button" data-a="settings">Copia de seguridad</button>` : '<button type="button" class="txt" data-a="settings">Ya tengo una copia de mis datos</button>'}
 <p class="mut">Las calorías se calculan con la fórmula de Mifflin-St Jeor. Son una orientación y no sustituyen a un profesional sanitario.</p></form>
 <aside class="side" id="side"></aside></div></div>`;
 }
@@ -276,23 +224,22 @@ function preview() {
   return ok && !bad;
 }
 
-// ---- comida: foto, descripción o a mano ----
-let D = null, ctl = null, file = null, url = '';
+// ---- comida: escrita en una frase o ingrediente a ingrediente ----
+let D = null, calcText = '', ctl = null, file = null, url = '';
 const nowMeal = () => { const h = new Date().getHours(); return h < 5 ? 'cen' : h < 11 ? 'des' : h < 13 ? 'alm' : h < 17 ? 'com' : h < 20 ? 'mer' : 'cen'; };
 const r1 = n => Math.round(n * 10) / 10, show = n => n ? String(r1(n)).replace('.', ',') : '';
 const blank = () => ({n: '', q: 0, k: 0, p: 0, h: 0, g: 0});
 function openFood(o = {}) {
   stopAsk(); setShot(null);
   D = {date: cur(), m: nowMeal(), id: null, n: '', items: [blank()], ...o};
-  $('ftitle').textContent = D.id ? 'Corregir comida' : 'Añadir comida'; $('fnote').value = o.note || ''; fmsg('');
+  $('ftitle').textContent = D.id ? 'Corregir comida' : 'Añadir comida'; $('fnote').value = o.note || ''; calcText = ''; fmsg(''); $('photorow').hidden = !canPhoto;
   $('fmeal').innerHTML = Object.entries(MEALS).map(([k, n]) => `<option value="${k}" ${k === D.m ? 'selected' : ''}>${n}</option>`).join('');
-  if (APP && !canPhoto) fmsg('Para contar calorías con una foto, actívalo en Perfil, «Fotos y copia de seguridad».'); $('photorow').hidden = !canPhoto; $('askrow').hidden = !ask;
   const seen = new Map(); for (const k of Object.keys(docs).filter(k => k[0] === 'd').sort().reverse().slice(0, 30)) for (const f of list(docs[k].foods).reverse()) if (!seen.has(f.n) && seen.size < 10) seen.set(f.n, f);
   const rec = [...seen.values()]; $('recent').hidden = !rec.length || !!D.id;
   $('recent').lastElementChild.replaceChildren(...rec.map(f => { const b = document.createElement('button'); b.type = 'button'; b.textContent = f.n; b.onclick = () => { D.items = structuredClone(f.items || [f]); D.n = f.n; drawItems(); }; return b; }));
   drawItems(); if (!$('dfood').open) $('dfood').showModal();
 }
-function setShot(f) { file = f; if (url) URL.revokeObjectURL(url); url = f ? URL.createObjectURL(f) : ''; $('shot').hidden = !f; f ? $('shot').src = url : $('shot').removeAttribute('src'); $('asklbl').textContent = f ? '¿Algo que corregir? Dilo y se recalcula' : 'O descríbelo y se calcula solo'; $('fnote').placeholder = f ? 'Ej.: el arroz pesa 180 g y lleva mantequilla' : 'Ej.: lentejas con chorizo, 300 g'; $('askbtn').textContent = f ? 'Recalcular' : 'Calcular'; }
+function setShot(f) { file = f; if (url) URL.revokeObjectURL(url); url = f ? URL.createObjectURL(f) : ''; $('shot').hidden = !f; f ? $('shot').src = url : $('shot').removeAttribute('src'); $('asklbl').textContent = f ? '¿Algo que corregir de la foto?' : '¿Qué has comido?'; $('askbtn').textContent = f ? 'Recalcular' : 'Calcular calorías'; }
 function fmsg(t, warn, busy) { const e = $('fmsg'); e.hidden = !t; e.className = 'msg' + (warn ? ' warn' : ''); e.textContent = t; if (busy) e.prepend(Object.assign(document.createElement('span'), {className: 'spin'})); }
 function drawItems() {
   for (const i of D.items) i.b = {...i, b: undefined};
@@ -312,20 +259,20 @@ function editItem(e) {
   row.querySelectorAll('input').forEach(x => { if (x !== e.target && x.dataset.f !== 'n') x.value = show(i[x.dataset.f]); });
   total();
 }
-const ERR = {bad_key: 'La clave de la API no es válida o no tiene permiso. Revísala en Perfil.', billing: 'La API ha rechazado la petición. Lo más habitual es que no quede saldo en tu cuenta de la API.', offline: 'No hay conexión. Apúntalo a mano o prueba más tarde.', not_granted: 'No has dado permiso para usar Claude. Puedes apuntar el plato a mano.', rate_limited: 'Has llegado al límite de uso por ahora. Apúntalo a mano o prueba más tarde.', session_expired: 'Tu sesión ha caducado. Vuelve a iniciar sesión.', image_rejected: 'Esa foto no se puede leer. Prueba con otra.', images_unavailable: 'Aquí no se pueden enviar fotos. Describe el plato o apúntalo a mano.', sampling_disabled: 'Claude no está disponible en tu cuenta. Apunta el plato a mano.'};
+const ERR = {offline: 'No hay conexión. Apúntalo a mano o prueba más tarde.', not_granted: 'No has dado permiso para usar Claude. Puedes apuntar el plato a mano.', rate_limited: 'Has llegado al límite de uso por ahora. Apúntalo a mano o prueba más tarde.', session_expired: 'Tu sesión ha caducado. Vuelve a iniciar sesión.', image_rejected: 'Esa foto no se puede leer. Prueba con otra.', images_unavailable: 'Aquí no se pueden enviar fotos. Escribe lo que has comido.', sampling_disabled: 'Claude no está disponible en tu cuenta. Apunta el plato a mano.'};
 function stopAsk() { ctl?.abort(); ctl = null; }
 async function analyse() {
-  const txt = $('fnote').value.trim(); if (!ask || (!file && !txt)) { if (ask) fmsg('Haz una foto o escribe qué has comido.', true); return; }
-  stopAsk(); const c = ctl = new AbortController(); total(); fmsg(file ? 'Mirando tu plato y contando calorías…' : 'Calculando…', false, true);
-  const prompt = `Eres nutricionista. ${file ? 'La imagen es una foto de lo que una persona va a comer.' : 'Una persona describe lo que ha comido.'} Identifica cada alimento, estima los gramos servidos (usa el plato, los cubiertos o el envase como escala; si se lee una etiqueta, úsala) y calcula calorías y macronutrientes de esa cantidad. Incluye como ingrediente aparte el aceite, las salsas y el azúcar que sean probables.
+  const txt = $('fnote').value.trim(); if (!ask || !file) return;
+  stopAsk(); const c = ctl = new AbortController(); total(); fmsg('Mirando tu plato y contando calorías…', false, true);
+  const prompt = `Eres nutricionista. La imagen es una foto de lo que una persona va a comer. Identifica cada alimento, estima los gramos servidos (usa el plato, los cubiertos o el envase como escala; si se lee una etiqueta, úsala) y calcula calorías y macronutrientes de esa cantidad. Incluye como ingrediente aparte el aceite, las salsas y el azúcar que sean probables.
 ${txt ? `La persona aclara, y su dato manda sobre tu estimación: «${txt.replace(/[«»]/g, '"')}»\n` : ''}Responde solo con un objeto JSON, en español, con esta forma:
 {"plato":"Arroz con pollo","duda":"No se ve si lleva mucho aceite","confianza":"alta|media|baja","alimentos":[{"nombre":"Arroz blanco cocido","gramos":180,"kcal":234,"proteinas":4.9,"hidratos":50,"grasas":0.5}]}
 "duda" es una frase corta con lo que más podría cambiar el resultado, o "" si no hay. Si no hay comida ni bebida, devuelve "alimentos":[].`;
   try {
-    const r = await ask.json(prompt, {signal: c.signal, ...(file ? {images: [file]} : {})});
+    const r = await ask.json(prompt, {signal: c.signal, images: [file]});
     if (ctl !== c) return;
     const items = (Array.isArray(r?.alimentos) ? r.alimentos : []).slice(0, 15).map(a => ({n: String(a.nombre || 'Alimento').slice(0, 80), q: clamp(num(a.gramos), 0, 5000), k: clamp(num(a.kcal), 0, 9000), p: clamp(num(a.proteinas), 0, 900), h: clamp(num(a.hidratos), 0, 2000), g: clamp(num(a.grasas), 0, 900)})).filter(i => i.k || i.q);
-    ctl = null;
+    ctl = null; calcText = txt;
     if (!items.length) fmsg('No veo comida ahí. Prueba con otra foto o apúntalo a mano.', true);
     else { D.items = items; D.n = String(r.plato || '').slice(0, 80); const low = r.confianza !== 'alta', dd = String(r.duda || '').slice(0, 200); fmsg(`${D.n || 'Listo'}. ${low ? `Comprueba los pesos antes de guardar. ${dd}` : 'Si algo no cuadra, cámbialo abajo.'}`, low); }
     drawItems();
@@ -335,6 +282,14 @@ ${txt ? `La persona aclara, y su dato manda sobre tu estimación: «${txt.replac
   }
 }
 function picked(e) { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (!$('dfood').open) openFood(); setShot(f); $('fnote').value = ''; analyse(); }
+function calc() {
+  if (file) return analyse();
+  const txt = $('fnote').value.trim(); if (!txt) return fmsg('Escribe qué has comido.', true);
+  const {items, no} = leer(txt); calcText = txt;
+  if (!items.length) return fmsg(`No conozco ${no.length ? `«${no.join('», «')}»` : 'esa comida'}. Prueba con otro nombre o apunta abajo sus calorías.`, true);
+  D.items = [...items, ...no.map(n => ({...blank(), n}))]; D.n = ''; drawItems();
+  no.length ? fmsg(`No conozco «${no.join('», «')}» y no está sumado. Escribe abajo sus calorías o quítalo.`, true) : fmsg('Calculado. Si no has dicho la cantidad, he puesto una ración normal: cambia los gramos si no cuadran.');
+}
 
 // ---- ejercicio y peso ----
 let A = null;
@@ -375,13 +330,6 @@ async function saveFile() {
   if (/iPhone|iPad/.test(navigator.userAgent) && navigator.canShare?.({files: [f]})) { try { await navigator.share({files: [f]}); } catch {} return; }
   const a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 10000); smsg('Copia guardada en tus descargas.');
 }
-async function saveKey(e) {
-  e.preventDefault(); const k = $('apikey').value.trim(), m = $('keymsg'), say = (t, w) => { m.hidden = false; m.className = 'msg' + (w ? ' warn' : ''); m.textContent = t; };
-  if (!k) return say('Pega tu clave.', true); say('Comprobando la clave…');
-  try { await (await import('./ia.js')).check(k); localStorage.setItem('mybodyfit-clave', k); $('apikey').value = ''; $('rmkey').hidden = false; openAI(); say('Listo. Ya puedes hacer fotos de tus platos.'); }
-  catch (x) { say(ERR[x?.code] || 'No se ha podido comprobar la clave. Vuelve a intentarlo.', true); }
-}
-
 // ---- instalación ----
 let prompt = null;
 function pwa() {
@@ -410,8 +358,7 @@ function rmWeight(e) {
 const DO = {
   rmwei: rmWeight,
   install: () => { if (prompt) { prompt.prompt(); prompt = null; } else $('dinst').showModal(); }, closeinst: () => $('dinst').close(),
-  settings: () => { $('fkey').hidden = $('savefile').hidden = $('rfilel').hidden = !APP; $('stitle').textContent = APP ? 'Fotos y copia de seguridad' : 'Copia de seguridad'; $('rmkey').hidden = !getKey(); $('keymsg').hidden = true; smsg(''); $('dset').showModal(); }, closeset: () => $('dset').close(),
-  rmkey: () => { try { localStorage.removeItem('mybodyfit-clave'); } catch {} $('rmkey').hidden = true; $('keymsg').hidden = true; openAI(); },
+  settings: () => { $('savefile').hidden = $('rfilel').hidden = !APP; smsg(''); $('dset').showModal(); }, closeset: () => $('dset').close(),
   copy: () => navigator.clipboard.writeText(backup()).then(() => smsg('Copiado. Pégalo en la otra app, en «Recuperar una copia».'), () => smsg('Tu navegador no ha dejado copiar.', true)),
   savefile: saveFile,
   day: e => { const d = add(cur(), +e.dataset.n); V.date = d >= today() ? null : d; render(); },
@@ -423,7 +370,7 @@ const DO = {
   addfood: e => openFood(e.dataset.m ? {m: e.dataset.m} : {}),
   edfood: e => { const f = docs['d' + cur()]?.foods?.[e.dataset.id]; if (f) openFood({...structuredClone(f), id: e.dataset.id, items: structuredClone(f.items || [f])}); },
   rmfood: e => remove('foods', e.dataset.id), rmact: e => remove('acts', e.dataset.id),
-  closefood: () => $('dfood').close(), ask: analyse,
+  closefood: () => $('dfood').close(), calc,
   adding: () => { D.items.push(blank()); drawItems(); $(`i${D.items.length - 1}-n`).focus(); },
   rming: e => { D.items.splice(+e.closest('.ing').dataset.i, 1); drawItems(); },
   addact: () => openAct(), edact: e => { const a = docs['d' + cur()]?.acts?.[e.dataset.id]; if (a) openAct({...a, id: e.dataset.id}); }, closeact: () => $('dact').close(),
@@ -435,10 +382,11 @@ function start(hot = {}) {
   $('foods').innerHTML = FOODS.map(f => `<option value="${f.n}">`).join('');
   $('atype').innerHTML = ACTS.map((a, i) => `<option value="${i}">${a[0]}</option>`).join('');
   document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) DO[b.dataset.a]?.(b); });
-  $('fkey').onsubmit = saveKey; $('frest').onsubmit = restore; pwa();
+  $('frest').onsubmit = restore; pwa();
   $('ings').addEventListener('input', editItem);
   $('fmeal').onchange = e => D.m = e.target.value;
-  $('fnote').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); analyse(); } };
+  $('fnote').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); calc(); } };
+  $('fnote').oninput = () => { if (calcText && $('fnote').value.trim() !== calcText) fmsg('Has cambiado el texto. Pulsa Calcular para actualizar la cuenta.', true); };
   $('dfood').onclose = () => { stopAsk(); setShot(null); D = null; };
   $('cam').onchange = $('gal').onchange = picked;
   $('ffood').onsubmit = e => {
@@ -480,6 +428,7 @@ function start(hot = {}) {
     if (hot.form && $('fprof')) { for (const [k, v] of hot.form) { const f = $('fprof').elements[k]; if (f) f.value = v; } formDirty = true; preview(); }
     if (hot.food && prof()) openFood(hot.food);
   };
+  try { localStorage.removeItem('mybodyfit-clave'); } catch {} // de versiones anteriores con fotos
   open(); openAI();
 }
 const hot = window.claude?.hot;
