@@ -11,3 +11,5 @@ Aplicación web instalable (PWA) en español para controlar el peso y las calor�
 `vendor/` contiene el SDK de Anthropic (Apache-2.0) y la fuente Figtree (OFL), con sus licencias.
 
 Prueba local: `python3 -m http.server` en esta carpeta.
+
+`figuras/` contiene las fotos del cuerpo (cinco por sexo). Son personas ficticias generadas con IA; la app elige una según el IMC y ajusta su anchura.

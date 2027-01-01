@@ -111,48 +111,28 @@ const weights = p => {
 };
 const WORD = {red: 'de más', green: 'dentro de lo que necesitas', yellow: 'muy pocas'};
 
-// ---- figura: cada contorno se calcula a partir del IMC ----
-function smooth(pts) {
-  let s = '';
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], d = pts[i + 2] || c;
-    s += `C${b[0] + (c[0] - a[0]) / 6} ${b[1] + (c[1] - a[1]) / 6} ${c[0] - (d[0] - b[0]) / 6} ${c[1] - (d[1] - b[1]) / 6} ${c[0]} ${c[1]}`;
-  }
-  return s.replace(/\d+\.\d+/g, m => (+m).toFixed(1));
+// ---- figura: cinco fotos por sexo (personas ficticias generadas con IA) ----
+// IMC -> anchura que debe tener el cuerpo; se usa la foto de anchura más parecida y se ajusta, para que cada kilo se note.
+const LV = [17, 22, 27, 32, 40], GOAL = {m: [290, 325, 365, 405, 460], h: [280, 318, 352, 395, 450]};
+const WD = {m: [316, 333, 348, 359, 423], h: [287, 332, 335, 367, 413]}; // anchura real de cada foto
+const src = (sex, i) => `figuras/${sex}${i + 1}.webp`;
+function look(b, p = {}) {
+  const sex = p.sexo === 'h' ? 'h' : 'm', g = GOAL[sex], x = clamp(b, 15, 44);
+  let j = 0; while (j < 3 && x > LV[j + 1]) j++;
+  const w = g[j] + (g[j + 1] - g[j]) * (x - LV[j]) / (LV[j + 1] - LV[j]);
+  let i = 0; WD[sex].forEach((v, n) => { if (Math.abs(v - w) < Math.abs(WD[sex][i] - w)) i = n; });
+  return {u: src(sex, i), k: w / WD[sex][i] * ({p: .97, g: 1.03}[p.comp] || 1)};
 }
-function body(b, p = {}) {
-  const k = clamp((b - 22) / (b > 22 ? 12 : 14), -.35, 1.2), f = {p: -1, g: 1}[p.comp] || 0, X = 120, fem = p.sexo === 'm';
-  const sh = 37 + 3 * f + 10 * k - (fem ? 3 : 0), ch = 32 + 2 * f + 20 * k, wa = 26 + f + 37 * k - (fem ? 2 : 0), hi = 30 + f + 25 * k + (fem ? 3 : 0);
-  const both = pts => { const r = pts.map(([x, y]) => [X + x, y]), l = pts.map(([x, y]) => [X - x, y]).reverse(); return `M${r[0]}${smooth(r)}L${l[0]}${smooth(l)}Z`; };
-  const skin = '#e0a277', shade = '#c5845b', hair = '#4a2a1c', shirt = '#fff', sh2 = '#dfe2f5', dark = '#14183a';
-  const lc = hi * .52, lw = 12 + 9 * k, ank = 7 + 3 * k;
-  const leg = s => { const o = [[hi, 205], [lc + lw + 1, 262], [lc + ank + 1, 326]], i = [[lc - ank, 326], [lc - lw * .85, 262], [1, 222]], m = q => q.map(([x, y]) => [X + s * x, y]); const a = m(o), c = m(i); return `M${a[0]}${smooth(a)}L${c[0]}${smooth(c)}Z`; };
-  const short = s => { const q = [[hi, 196], [hi + .5, 214], [lc + lw + 4, 254]], m = q.map(([x, y]) => [X + s * x, y]); return `M${X} 192L${m[0]}${smooth(m)}L${X + s * Math.max(2, lc - lw - 1)} 254L${X} 226Z`; };
-  const ex = Math.max(ch, wa) + 9 + 6 * k, hx = Math.max(hi, wa * .96) + 11 + 8 * k, aw = 14 + 12 * k, rx = 23 + 6 * k;
-  const arm = s => `M${X + s * (sh - 7)} 98Q${X + s * (ex + 3)} 132 ${X + s * hx} 190`, slv = s => `M${X + s * (sh - 7)} 98Q${X + s * ((sh - 7 + ex) / 2 + 2)} 114 ${X + s * (ex - 3)} 130`;
-  const each = fn => fn(1) + fn(-1);
-  return `<ellipse cx="${X}" cy="338" rx="${hi + 26}" ry="7" fill="#000" opacity=".18"/>
-${fem ? `<path d="M${X - rx - 5} 78Q${X - rx - 9} 12 ${X} 12T${X + rx + 5} 78Z" fill="${hair}"/>` : ''}
-${each(s => `<path d="${leg(s)}" fill="${skin}"/><path d="M${X + s * (lc - ank - 2)} 338v-10q${s * 9} -7 ${s * (ank * 2 + 4)} 0q${s * 9} 3 ${s * 9} 10Z" fill="#ffc9b5"/>`)}
-${each(s => `<path d="${short(s)}" fill="${dark}"/>`)}
-${each(s => `<path d="${arm(s)}" fill="none" stroke="${skin}" stroke-width="${aw}" stroke-linecap="round"/><path d="${slv(s)}" fill="none" stroke="${sh2}" stroke-width="${aw + 5}" stroke-linecap="butt"/>`)}
-<path d="M${X - 9 - 5 * k} 60h${18 + 10 * k}v26h${-18 - 10 * k}Z" fill="${shade}"/>
-<path d="${both([[11 + 5 * k, 78], [sh, 92], [ch, 124], [wa, 168], [hi, 202]])}" fill="${shirt}"/>
-<path d="M${X - 11 - 5 * k} 78Q${X} ${94} ${X + 11 + 5 * k} 78Z" fill="${shade}"/>
-${k > .2 ? `<path d="M${X - wa * .72} 184Q${X} ${190 + 16 * k} ${X + wa * .72} 184" fill="none" stroke="${sh2}" stroke-width="4" stroke-linecap="round"/>` : ''}
-${k > .55 ? `<ellipse cx="${X}" cy="66" rx="${rx * .72}" ry="${7 + 3 * k}" fill="${shade}"/>` : ''}
-<ellipse cx="${X}" cy="44" rx="${rx}" ry="27" fill="${skin}"/>
-<path d="M${X - rx - 1} 42Q${X - rx - 2} 12 ${X} 12T${X + rx + 1} 42Q${X + rx - 6} 28 ${X + 6} 27Q${X - rx + 8} 28 ${X - rx - 1} 42Z" fill="${hair}"/>
-${each(s => `<circle cx="${X + s * 8.5}" cy="45" r="2.3" fill="${dark}"/><circle cx="${X + s * (14 + 3 * k)}" cy="53" r="${3.5 + 2 * k}" fill="#e8846a" opacity=".55"/>`)}
-<path d="M${X - 7} 55q7 6 14 0" fill="none" stroke="${dark}" stroke-width="2.2" stroke-linecap="round"/>`;
-}
-const fig = (b, p, main) => `<svg viewBox="16 6 208 342" role="img" ${main ? 'data-main' : ''} aria-label="Figura que representa: ${cat(b).toLowerCase()}">${body(b, p)}</svg>`;
+const fig = (b, p, main) => { const l = look(b, p); return `<div class="fig" ${main ? 'data-main' : ''}><img src="${l.u}" alt="Figura que representa: ${cat(b).toLowerCase()}" style="transform:scaleX(${l.k.toFixed(3)})" ${main ? '' : 'loading="lazy"'}></div>`; };
 let shown = null, raf = 0;
 function morph(to, p) { // anima la figura grande desde el último peso visto
-  const el = document.querySelector('svg[data-main]'), from = shown ?? to; cancelAnimationFrame(raf);
-  if (!el || Math.abs(from - to) < .02 || matchMedia('(prefers-reduced-motion:reduce)').matches) { shown = to; return; }
-  const t0 = performance.now(), step = t => { const x = clamp((t - t0) / 700, 0, 1); shown = from + (to - from) * (1 - (1 - x) ** 3); el.innerHTML = body(shown, p); if (x < 1) raf = requestAnimationFrame(step); };
-  el.innerHTML = body(from, p); raf = requestAnimationFrame(step);
+  const el = document.querySelector('.fig[data-main] img'), from = shown ?? to; cancelAnimationFrame(raf);
+  const put = b => { const l = look(b, p); if (el.getAttribute('src') !== l.u) el.src = l.u; el.style.transform = `scaleX(${l.k.toFixed(3)})`; };
+  if (!el) { shown = to; return; }
+  if (Math.abs(from - to) < .02 || matchMedia('(prefers-reduced-motion:reduce)').matches) { shown = to; put(to); return; }
+  LV.forEach((_, i) => { new Image().src = src(p?.sexo === 'h' ? 'h' : 'm', i); });
+  const t0 = performance.now(), step = t => { const x = clamp((t - t0) / 1100, 0, 1); shown = from + (to - from) * (1 - (1 - x) ** 3); put(shown); if (x < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
 }
 
 // ---- guardado: base de datos privada del usuario o, si no hay, este navegador ----
