@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mybodyfit</title>
+<meta name="claude:search" content="Aplicación en español de control de peso y contador de calorías. Se apuntan comidas con una foto o a mano, el ejercicio y el peso; al cerrar el día sale en rojo, verde o amarillo, con calendario y balance semanal. Una figura dibujada cambia con el peso. Diario de dieta, calorie tracker, macros, IMC.">
+<!--pwa-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.anthropic.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-title" content="Mybodyfit">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0f1120">
+<!--/pwa-->
+<style>
+@font-face{font-family:Figtree;src:url(vendor/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1120);--ink:light-dark(#171a33,#f1f2fb);--mut:light-dark(#565a78,#aeb2d0);--soft:light-dark(#f0effa,#1b1e35);--line:light-dark(#d5d5e8,#353a5c);--brand:light-dark(#2436c4,#2c3db8);--act:light-dark(#2436c4,#a9b4ff);--peach:#ffc9b5;--red:#c4253a;--green:#14744a;--yel:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:24px;line-height:1.15;font-weight:800}h3{font-size:17px;font-weight:800}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:8px 16px;background:var(--soft);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--brand);color:#fff}.txt{background:none;color:var(--act);padding-inline:8px}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.hero :focus-visible{outline-color:currentColor}
+input,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px}
+label{display:block;font-weight:600;font-size:15px}label input,label select{margin-top:4px;font-weight:400}
+small,.mut{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+header b{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+nav{display:flex;gap:4px}
+nav a{color:var(--mut);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:12px;text-align:center}
+nav a[aria-current]{background:var(--soft);color:var(--act)}
+@media(max-width:760px){nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:8px 8px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr)}nav a{padding:10px 2px;font-size:15px}}
+@media(min-width:761px){body{padding-bottom:40px}}
+.hero{background:var(--brand);color:#fff;transition:background .4s}
+.hero.red{background:var(--red)}.hero.green{background:var(--green)}.hero.yellow{background:var(--yel);color:#211a00}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:end;padding-top:18px}
+.hero .say{align-self:center;padding-bottom:26px;display:grid;gap:14px;justify-items:start}
+.hero svg{display:block;width:100%;height:clamp(230px,40vw,400px)}
+.hero p{font-size:17px}
+.hero .big{font-size:clamp(52px,11vw,92px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.hero .big small{display:block;font-size:17px;color:inherit;letter-spacing:0;font-weight:600;line-height:1.4;margin-top:8px}
+.hero button{background:#fff;color:#171a33}.hero .ghost{background:none;color:inherit;border:2px solid currentColor}
+.bar{height:12px;border-radius:9px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden;width:100%}.bar i{display:block;height:100%;border-radius:9px;background:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.daynav{grid-column:1/-1;margin-left:-14px;display:flex;align-items:center;gap:4px;font-weight:600}
+.hero .daynav button{background:none;color:inherit;font-size:24px;padding:0;width:44px}
+.mac{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,32px);padding-block:20px}
+.mac b{display:block;font-size:20px}.mac .bar{color:var(--act);height:8px;margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:12px 32px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.meal{border-top:1.5px solid var(--line);padding-block:10px}
+.meal>div:first-child{display:flex;align-items:center;gap:8px}.meal h3{flex:1}
+ul{list-style:none;margin:0;padding:0}
+.it{display:flex;align-items:center;gap:4px}.it button{background:none;padding:6px 8px}
+.it .ed{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;padding-left:0;font-weight:400}.it .ed span{overflow-wrap:anywhere}.it .ed b{white-space:nowrap}
+.x{font-size:22px;line-height:1;width:44px;color:var(--mut)}
+.stack{display:grid;gap:14px;align-content:start}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.d{min-height:58px;padding:5px 2px;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-weight:400;font-size:14px;width:100%}
+.d b{font-size:clamp(13px,2.4vw,17px);letter-spacing:-.02em}
+.d.red{background:var(--red);color:#fff}.d.green{background:var(--green);color:#fff}.d.yellow{background:var(--yel);color:#211a00}
+.d.now{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--act)}.d.out:not(.red,.green,.yellow){background:none}
+.cal{display:grid;gap:6px}.cal .d{min-height:clamp(58px,9vw,84px)}.cal .week.h{font-weight:600;color:var(--mut);font-size:14px;text-align:center}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:15px;padding:2px 4px 14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.eq{display:grid;gap:4px;font-size:16px}.eq div{display:flex;justify-content:space-between}.eq div:last-child{border-top:1.5px solid var(--line);font-weight:800;font-size:20px;padding-top:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:4px 6px 4px 0;border-bottom:1.5px solid var(--line)}th{color:var(--mut);font-size:14px;font-weight:600}td .x{background:none;padding:0}td:last-child,th:last-child{width:44px;padding:0}tfoot td{font-weight:800;border:0;padding-block:10px}.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}@media(max-width:600px){table{font-size:15px}}
+.evo{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.evo div{flex:0 0 118px;scroll-snap-align:start;background:var(--brand);color:#fff;border-radius:14px;text-align:center;padding:10px 6px;font-size:14px}.evo svg{width:100%;height:140px;display:block}.evo b{display:block;font-size:18px}
+form{display:grid;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;min-height:0;height:100%}
+.seg span{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--soft);text-align:center;padding:4px;line-height:1.2}
+.seg input:checked+span{background:var(--brand);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--act);outline-offset:2px}
+.side{background:var(--brand);color:#fff;border-radius:20px;padding:18px;text-align:center;align-self:start;position:sticky;top:12px}.side svg{height:280px;width:100%}.side b{font-size:34px;line-height:1.1;display:block}
+@media(max-width:760px){.side{order:-1;position:static;display:grid;grid-template-columns:110px 1fr;align-items:center;text-align:start;gap:12px}.side svg{height:170px}}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:20px;width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto}
+dialog::backdrop{background:#0a0c1cb3}
+dialog form{gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ing{border-top:1.5px solid var(--line);padding-top:10px;display:grid;gap:8px;margin-bottom:12px}
+.ing .n{display:flex;gap:6px}.ing .v{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ing .v label{font-size:13px}.ing .v input{padding-inline:6px}
+.tot{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}.tot b{font-size:26px}
+#shot{width:100%;max-height:220px;object-fit:cover;border-radius:14px}
+.msg{padding:10px 14px;border-radius:12px;background:var(--soft)}.msg.warn{background:var(--yel);color:#211a00}
+.chips{display:flex;gap:6px;overflow-x:auto}.chips button{flex:none;font-size:14px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;display:flex;align-items:center;gap:10px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:none;color:inherit;text-decoration:underline}
+#wait{padding-block:60px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes s{to{rotate:1turn}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:4s}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Mybodyfit</b>
+<nav aria-label="Secciones" id="nav" hidden><a href="#hoy">Hoy</a><a href="#calendario">Calendario</a><a href="#cuerpo">Mi cuerpo</a><a href="#perfil">Perfil</a></nav>
+<button id="inst" class="pri" data-a="install" hidden>Instalar</button><claude-comment></claude-comment><claude-share></claude-share></div></header>
+<div class="wrap" id="note" hidden><p class="msg" style="margin-bottom:12px"></p></div>
+<main id="view"><div class="wrap" id="wait"><p><span class="spin"></span>Abriendo tu diario…</p></div></main>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="cam" accept="image/jpeg,image/png,image/webp" capture="environment" hidden aria-label="Hacer foto">
+<input type="file" id="gal" accept="image/jpeg,image/png,image/webp" hidden aria-label="Elegir foto">
+
+<dialog id="dfood" aria-labelledby="ftitle"><form id="ffood" method="dialog">
+<div class="top"><h2 id="ftitle">Añadir comida</h2><button type="button" class="x" data-a="closefood" aria-label="Cerrar">×</button></div>
+<label>Momento del día<select id="fmeal"></select></label>
+<div class="row" id="photorow"><button type="button" class="pri" data-a="cam">Hacer foto</button><button type="button" data-a="gal">Elegir foto</button></div>
+<img id="shot" alt="Foto del plato" hidden>
+<p id="fmsg" class="msg" role="status" hidden></p>
+<div id="askrow"><label><span id="asklbl">O descríbelo y se calcula solo</span><input id="fnote" maxlength="400" placeholder="Ej.: lentejas con chorizo, 300 g"></label><button type="button" data-a="ask" id="askbtn" style="margin-top:8px">Calcular</button></div>
+<div id="recent"><p class="mut">Repetir algo reciente</p><div class="chips"></div></div>
+<div><div id="ings"></div><button type="button" class="txt" data-a="adding">+ Añadir ingrediente a mano</button></div>
+<datalist id="foods"></datalist>
+<div class="tot" aria-live="polite"><span>Total del plato</span><b id="ftot">0 kcal</b><span id="fmac" class="mut"></span></div>
+<button class="pri" id="fsave">Guardar</button>
+</form></dialog>
+
+<dialog id="dact" aria-labelledby="atitle"><form id="fact" method="dialog">
+<div class="top"><h2 id="atitle">Añadir ejercicio</h2><button type="button" class="x" data-a="closeact" aria-label="Cerrar">×</button></div>
+<label>Actividad<select id="atype"></select></label>
+<div class="g2"><label>Minutos<input id="amin" inputmode="numeric" value="30"></label><label>Calorías gastadas<input id="akcal" inputmode="numeric"></label></div>
+<p class="mut">Se calculan con tu peso. Si tu reloj te da otro dato, cámbialo.</p>
+<p class="msg warn" id="aerr" role="alert" hidden></p>
+<button class="pri">Guardar</button></form></dialog>
+
+<dialog id="dwei" aria-labelledby="wtitle"><form id="fwei" method="dialog">
+<div class="top"><h2 id="wtitle">Apuntar peso</h2><button type="button" class="x" data-a="closewei" aria-label="Cerrar">×</button></div>
+<div class="g2"><label>Peso (kg)<input id="wkg" inputmode="decimal"></label><label>Fecha<input id="wdate" type="date"></label></div>
+<p class="msg warn" id="werr" role="alert" hidden></p>
+<button class="pri">Guardar</button></form></dialog>
+
+<dialog id="dset" aria-labelledby="stitle"><div class="stack" style="gap:20px">
+<div class="top"><h2 id="stitle">Fotos y copia de seguridad</h2><button type="button" class="x" data-a="closeset" aria-label="Cerrar">×</button></div>
+<form id="fkey" class="stack" hidden><h3>Calorías con una foto</h3>
+<p>Necesitas una clave de la API de Claude, que se paga aparte según el uso. Créala en <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> y ponle un límite de gasto mensual.</p>
+<label>Clave de la API<input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+<div class="row"><button class="pri">Activar fotos</button><button type="button" data-a="rmkey" id="rmkey" hidden>Quitar clave</button></div>
+<p class="mut">Se guarda solo en este móvil y no entra en la copia de seguridad. Las fotos se envían a Anthropic para analizarlas.</p>
+<p class="msg" id="keymsg" role="status" hidden></p></form>
+<section class="stack"><h3>Llevarte tus datos</h3>
+<div class="row"><button type="button" class="pri" data-a="savefile" id="savefile" hidden>Guardar copia en un archivo</button><button type="button" data-a="copy">Copiar mis datos</button></div></section>
+<form id="frest" class="stack"><h3>Recuperar una copia</h3>
+<label id="rfilel" hidden>Archivo de copia<input type="file" id="rfile" accept="application/json,.json"></label>
+<label>Pega aquí los datos copiados<input id="rtext" autocomplete="off"></label>
+<button>Recuperar</button><p class="mut">Lo recuperado sustituye a lo que tengas apuntado en esos mismos días.</p></form>
+<p class="msg" id="setmsg" role="status" hidden></p></div></dialog>
+
+<dialog id="dinst" aria-labelledby="ititle"><div class="stack"><div class="top"><h2 id="ititle">Instalar Mybodyfit</h2><button type="button" class="x" data-a="closeinst" aria-label="Cerrar">×</button></div>
+<p><b>iPhone:</b> en Safari, toca Compartir y luego «Añadir a pantalla de inicio».</p><p><b>Android:</b> en Chrome, toca los tres puntos y luego «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
