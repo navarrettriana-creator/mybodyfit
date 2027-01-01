@@ -18,7 +18,7 @@ Arroz tres delicias|165|5|26|4.5|250||arroz frito;arroz chino
 Atún a la plancha|150|28|0|4|150||atun plancha;filete atun
 Atún en aceite escurrido|198|29|0|8|60||atun;atun en aceite;lata atun;latita atun;atun lata
 Atún al natural|110|25|0|1|60||atun natural
-Avena|375|13|60|7|40||copo avena;porridge;gacha
+Avena|375|13|60|7|40||copo avena
 Azúcar|400|0|100|0|8||
 Bacalao|95|20|0|1|150||
 Bacon|420|25|1|35|30|10|beicon;panceta;tocino
@@ -29,12 +29,12 @@ Bocadillo de jamón|270|14|32|9|200||bocadillo jamon;bocata jamon;bocadillo jamo
 Bocadillo de tortilla|230|8|28|9.5|250||bocadillo tortilla;bocata tortilla;pincho tortilla con pan
 Bocadillo de lomo con queso|265|16|26|11|230||bocadillo lomo;bocata lomo;bocadillo lomo con queso;bocadillo lomo y queso
 Bocadillo|260|11|31|10|200||bocata
-Bollo o bizcocho|390|6|50|18|70||bizcocho;bollo;magdalena;muffin;sobao;pastelito
+Bollo o bizcocho|390|6|50|18|70||bizcocho;bollo;muffin;sobao;pastelito
 Boniato|90|2|20.7|0.2|200||batata
 Boquerones en vinagre|140|18|1|7|60||boqueron;boqueron en vinagre;anchoa
 Brócoli cocido|35|2.4|7|0.4|150||brocoli;brecol
 Buñuelos|350|6|42|17|60|20|
-Burrito|210|10|24|8|250||fajita;wrap;durum
+Burrito|210|10|24|8|250||fajita;wrap
 Cacahuetes|567|26|16|49|25|1|crema cacahuete;mantequilla cacahuete;frutos secos;fruto seco
 Cacao en polvo|380|6|78|3.5|15||colacao;cola cao;nesquik;cacao
 Café con leche|38|2|3|2|200||cafe leche;capuchino;cappuccino;latte
@@ -67,24 +67,24 @@ Crema de verduras|45|1.2|5.5|2|250||crema verdura;crema calabacin;crema calabaza
 Croissant|406|8|45|21|60||cruasan;croasan;curasan;napolitana;palmera
 Croquetas|240|8|22|13|120|30|
 Donut|420|5|48|23|55||donut glaseado;dona;berlina
-Dorada|130|20|0|5.5|180||lubina;dorada horno;dorada plancha
+Dorada|130|20|0|5.5|180||dorada horno;dorada plancha
 Empanada gallega|270|9|28|13.5|150||empanada;empanada atun
 Empanadilla|290|8|28|16|120|40|
 Ensalada César|190|10|7|13.5|250||ensalada cesar
 Ensalada verde sin aliñar|17|1.2|3|0.2|120||ensalada;lechuga;ensalada verde;ensalada mixta;canonigo;rucula
 Ensaladilla rusa|190|4|9|15.5|180||ensaladilla
-Pasta cocida|158|5.8|31|0.9|200||espagueti;espagueti cocido;pasta;macarron;tallarin;fideo;raviolis;noodle
+Pasta cocida|158|5.8|31|0.9|200||espagueti;espagueti cocido;pasta;macarron;tallarin;fideo;noodle
 Espaguetis a la boloñesa|150|7.5|18|5|300||espagueti bolonesa;macarron bolonesa;pasta bolonesa;espagueti con carne;macarron con carne;pasta con carne;macarron con chorizo;macarron con tomate y carne
 Espaguetis a la carbonara|210|8|22|10|300||espagueti carbonara;pasta carbonara;macarron carbonara
 Espárragos|22|2.3|3.5|0.2|100|20|
-Espinacas|25|2.9|2.5|0.5|150||acelga
+Espinacas|25|2.9|2.5|0.5|150||
 Fabada|165|8.5|12|9|350||fabada asturiana;faba
-Flan|145|4.5|22|4|110||natilla;crema catalana
+Flan|145|4.5|22|4|110||crema catalana
 Fresas|33|0.7|7.7|0.3|150|15|freson
 Galletas|470|6.5|68|19|30|7|
 Gambas a la plancha|100|22|0|1.2|120|10|gamba;langostino;gamba plancha
 Gambas al ajillo|190|17|1|13|150||gamba ajillo
-Garbanzos cocidos|164|8.9|27|2.6|200||garbanzo;potaje
+Garbanzos cocidos|164|8.9|27|2.6|200||garbanzo
 Gazpacho|45|0.8|3.5|3|250||
 Gelatina|60|1.3|14|0|100||
 Gofre|330|7|42|15|80||tortita;crepe;tortita americana
@@ -101,7 +101,7 @@ Huevos rotos con jamón|210|9|15|13|300||huevo roto;huevo roto con jamon
 Hummus|230|7.5|15|16|60||humus
 Infusión o té|1|0|0.2|0|200||te;infusion;manzanilla;te verde;poleo;te rojo
 Jamón ibérico|320|32|0|21|40||jamon iberico;jamon bellota
-Jamón serrano|240|31|0|13|40||jamon;cecina;lomo embuchado
+Jamón serrano|240|31|0|13|40||jamon;cecina
 Jamón york|110|18|1.5|3.5|40||jamon cocido;fiambre pavo;pavo loncha;jamon dulce
 Judías blancas cocidas|127|8.7|22.8|0.5|200||judia blanca;alubia;judia;judia pinta;frijol
 Judías verdes|35|1.9|7.9|0.2|200||judia verde
@@ -118,21 +118,21 @@ Lentejas estofadas|120|7|14|4|300||lenteja;lenteja guisada;lenteja con verdura
 Lentejas con chorizo|145|8|14|6.5|300||
 Maíz dulce|90|3|18|1.3|60||maiz
 Mandarina|53|0.8|13.3|0.3|80||clementina
-Mango|60|0.8|15|0.4|150||papaya
+Mango|60|0.8|15|0.4|150||
 Mantequilla|740|0.8|0.6|82|10||margarina
 Manzana|52|0.3|14|0.2|180||
 Mayonesa|700|1|2|76|15||alioli;mahonesa
 Mejillones|120|18|5|3|120|8|almeja;berberecho
-Melocotón|40|0.9|9.5|0.3|150||nectarina;albaricoque;paraguayo
+Melocotón|40|0.9|9.5|0.3|150||paraguayo
 Melón|34|0.8|8.2|0.2|200||
-Merluza a la plancha|90|18|0|2|150||merluza;pescado;pescado blanco;lenguado;gallo;pescadilla;merluza plancha;merluza horno;pescado plancha;pescado horno;rape;emperador
+Merluza a la plancha|90|18|0|2|150||merluza;pescado;pescado blanco;lenguado;gallo;pescadilla;merluza plancha;merluza horno;pescado plancha;pescado horno;rape
 Merluza rebozada|190|14|11|10|150||merluza romana;merluza rebozada;pescado rebozado;pescado frito;pescaito frito;merluza frita;varita merluza;varita pescado
 Mermelada|250|0.4|62|0.1|20||
 Miel|304|0.3|82|0|15||
 Migas|290|8|32|14.5|200||
 Morcilla|380|14|18|28|50||
 Muesli|380|10|64|9|45||granola
-Naranja|47|0.9|12|0.1|180||pomelo
+Naranja|47|0.9|12|0.1|180||
 Nata|340|2|3|35|20||
 Nueces|654|15|14|65|25|4|
 Paella mixta|155|8|19|5|300||paella;arroz marinera;arroz con marisco;arroz negro;arroz caldoso;arroz horno
@@ -157,8 +157,8 @@ Pisto|75|1.3|6|5|200||ratatouille;verdura;verdura plancha;menestra;parrillada ve
 Pizza|266|11|33|10|250|350|pizza cuatro queso;pizza 4 queso
 Plátano|89|1.1|23|0.3|120||banana
 Pollo al curry|150|13|6|8|250||curry
-Pollo asado|210|26|0|12|200||pollo horno;muslo pollo;muslo;contramuslo;pollo asado con patata
-Pollo empanado|250|18|15|13|150||pechuga empanada;pollo frito;pollo rebozado;nugget;filete empanado;escalope;milanesa;san jacobo;cachopo;pechuga pollo empanada;filete pollo empanado
+Pollo asado|210|26|0|12|200||pollo horno;muslo pollo;muslo;contramuslo
+Pollo empanado|250|18|15|13|150||pechuga empanada;pollo frito;pollo rebozado;filete empanado;escalope;milanesa;san jacobo;cachopo;pechuga pollo empanada;filete pollo empanado
 Puré de patatas|105|2|15|4|200||pure patata;pure
 Pulpo a la gallega|160|20|3|7.5|150||pulpo
 Queso curado|400|25|1|33|30||queso;queso manchego;queso semicurado;parmesano;queso rallado
@@ -185,7 +185,7 @@ Filete de ternera|190|27|0|9|150||ternera;filete;bistec;carne;entrecot;chuleton;
 Sopa de fideos|45|2|7|1|300||sopa;sopa pollo;sopa verdura
 Sushi|145|5|26|2.5|200|25|maki;nigiri
 Tacos mexicanos|210|11|20|9.5|200|90|taco
-Tarta|350|5|40|19|110||tarta queso;tarta chocolate;pastel;brownie;tiramisu
+Tarta|350|5|40|19|110||tarta queso;tarta chocolate;pastel;brownie
 Tofu|120|12.5|2.5|7|120||tempeh
 Tomate|18|0.9|3.9|0.2|150|120|tomate rallado;tomate natural
 Torrija|250|6|32|10.5|100||
@@ -206,12 +206,228 @@ Yogur desnatado|42|4.3|5.5|0.2|125||yogur 0;yogurt desnatado;yogur sin grasa
 Yogur de sabores|85|3.2|13|2.4|125||yogur sabor;yogur fresa;yogur limon;actimel;petit suisse
 Yogur griego|97|9|3.6|5|125||yogurt griego
 Zanahoria|41|0.9|9.6|0.2|80||
-Zumo de naranja|45|0.7|10.4|0.2|200||zumo;jugo;zumo pina;zumo manzana;zumo melocoton;zumo naranja natural;zumo fruta`.split('\n').map(l => { const [n, k, p, h, g, r, u, a] = l.split('|'); return {n, k: +k, p: +p, h: +h, g: +g, r: +r, u: +u || +r, a: a ? a.split(';') : []}; }).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+Zumo de naranja|45|0.7|10.4|0.2|200||zumo;jugo;zumo pina;zumo manzana;zumo melocoton;zumo naranja natural;zumo fruta
+Acelgas|20|1.9|3.7|0.1|200||acelga
+Ajoblanco|200|4|9|16.5|200||
+Albaricoque|48|1.4|11|0.4|120|40|
+Almejas a la marinera|100|11|5|4|180||almeja marinera
+Altramuces|119|15.6|9.9|2.9|50|1.5|chocho
+Arepa|215|5|40|3.5|120||arepa maiz
+Arepa rellena|240|10|27|10|200||arepa queso;arepa con queso;arepa carne;arepa con carne;arepa pollo;arepa reina pepiada;arepa jamon y queso
+Arroz a la cubana|170|5|24|6|350||arroz cubana;arroz con huevo;arroz con tomate y huevo
+Arroz con pollo|160|10|19|4.5|350||
+Arroz con verduras|130|3|22|3|300||arroz verdura
+Arándanos|57|0.7|14.5|0.3|100|1.5|arandano;mora;frambuesa
+Atún encebollado|155|19|4|7|220||atun con cebolla;atun encebollado;marmitako
+Bacalao al pil pil|250|18|1|19.5|200||bacalao pil pil
+Bacalao con tomate|125|14|5|5.5|250||
+Banderillas o encurtidos|35|1|4|1.5|50||banderilla;encurtido;pepinillo;cebolleta vinagre;gilda
+Barrita de cereales|420|6|67|14|25|25|barrita cereal;barrita
+Barrita de proteínas|360|33|35|11|50|50|barrita proteina
+Bebida energética|45|0|11|0|250||red bull;monster;energetica
+Berenjenas rellenas|130|7|8|7.5|300|250|berenjena rellena
+Berenjenas con miel|210|3|25|11|180||berenjena miel;berenjena con miel
+Bocadillo de atún|240|13|28|8.5|220||bocadillo atun;bocata atun
+Bocadillo de calamares|260|10|32|10|220||bocadillo calamar;bocata calamar
+Bocadillo de chorizo|360|15|33|18.5|180||bocadillo chorizo;bocata chorizo;bocadillo salchichon;bocata salchichon;bocadillo fuet
+Bocadillo de pollo|240|15|28|7.5|230||bocadillo pollo;bocata pollo;bocadillo pechuga
+Bocadillo de queso|320|14|31|15.5|170||bocadillo queso;bocata queso
+Bocadillo de bacon con queso|340|14|28|19|220||bocadillo bacon;bocadillo bacon con queso;bocata bacon con queso;bocadillo bacon y queso
+Bollería rellena de chocolate|430|7|48|23.5|80||napolitana chocolate;croissant chocolate;cruasan chocolate;caracola;bollycao;bollo chocolate
+Boquerones fritos|230|18|9|13.5|150||boqueron frito;fritura pescado;cazon;adobo
+Butifarra|290|16|2|24|120|100|longaniza;salchicha fresca;salchicha cerdo;chistorra;criollo
+Cachapas con queso|230|7|28|10|250||cachapa;cachapa con queso
+Café bombón|130|3|21|3.8|80||cafe bombon;cafe leche condensada
+Café con hielo y azúcar|25|0|6|0|100||cafe hielo azucar
+Calamares en su tinta|120|13|5|5|200||calamar tinta;chipiron tinta
+Calçots con romesco|120|2.5|8|8.5|200||calcot;calsot
+Caracoles guisados|110|14|3|4.5|200||caracol
+Carrillera en salsa|170|19|4|8.5|250||carrillera
+Castañas asadas|200|3.2|41|2|80|9|castana
+Cebolla caramelizada|130|1.2|20|5|40||
+Ceviche|90|14|5|1.3|200||cebiche
+Chili con carne|125|9|10|5.5|300||chile con carne
+Chirimoya|75|1.6|17.7|0.7|200||
+Chocolate blanco|540|6|59|32|20||
+Choripán|300|12|26|16.5|180||choripan
+Chuletas de cordero|280|24|0|20.5|150|60|chuleta cordero;costilla cordero
+Ciruelas|46|0.7|11.4|0.3|120|60|ciruela
+Coca de verduras|230|5|28|11|150||coca verdura
+Cochinillo asado|300|24|0|22.5|200||cochinillo;lechon
+Coco|354|3.3|15|33|40||
+Coles de Bruselas|43|3.4|9|0.3|150||col bruselas
+Conejo guisado|170|22|2|8|220||conejo;conejo ajillo;conejo tomate
+Costillas con salsa barbacoa|270|19|8|18|250||costilla barbacoa;costilla bbq;costilla con salsa barbacoa
+Crema de cacao con avellanas|539|6.3|57.5|31|20||nutella;nocilla;crema cacao;crema avellana
+Cuajada|85|5|6|4.5|130||
+Cóctel de gambas|150|11|4|10|150||coctel gamba;coctel marisco
+Dürüm|210|12|20|9|300||durum;kebab enrollado;rollo kebab
+Edamame|121|12|9|5|100||
+Empanada argentina|280|10|28|14|90|90|empanada carne;empanada criolla;empanada pollo;empanada jamon y queso;empanada venezolana;empanada colombiana
+Enchiladas|170|9|15|8.5|300|110|enchilada
+Ensalada caprese|170|9|4|13.5|200||caprese;ensalada tomate y mozzarella;ensalada mozzarella
+Ensalada de col|150|1.2|13|10.5|120||coleslaw;ensalada col
+Ensalada de garbanzos|150|6|16|6.5|300||ensalada garbanzo;ensalada legumbre;ensalada lenteja;ensalada alubia
+Ensalada de pasta|165|5.5|20|7|300||ensalada pasta;ensalada macarron
+Ensalada de arroz|150|4|21|5.5|300||ensalada arroz
+Ensalada mixta aliñada|85|3.5|4|6.3|250||ensalada alinada;ensalada completa;ensalada con atun;ensalada casa
+Ensalada campera|130|4|12|7.5|300||ensalada patata;papa alinada
+Escalivada|80|1.5|7|5.2|180||
+Fideuá|165|9|20|5.5|300||fideua
+Fingers de queso|320|14|25|18.5|120|25|finger queso;palito queso;queso frito;tequeno
+Flamenquín|260|16|12|16.5|180||flamenquin
+Galletas con chocolate|490|6|65|23|40|13|galleta chocolate;cookie;oreo;galleta con chocolate;principe
+Gambas rebozadas|240|13|17|13.5|120|15|gamba rebozada;gamba gabardina;langostino rebozado;tempura
+Gominolas|340|6|78|0.2|40|4|golosina;chuche;chucheria;caramelo;regaliz
+Granada|83|1.7|18.7|1.2|120||
+Granizado de limón|70|0|17.5|0|300||granizado;limonada;granizada;polo;polo hielo
+Guisantes con jamón|115|8|11|4.5|220||guisante con jamon;guisante jamon
+Habas con jamón|130|9|10|6|200||haba;haba con jamon
+Helado de cono|290|4|36|14.5|110||cono helado;cucurucho;cornete;magnum;helado palo
+Higos|74|0.8|19|0.3|120|50|higo;breva
+Horchata|75|0.8|12|2.5|250||
+Huevos benedictinos|235|11|12|16|220||huevo benedict;huevo benedictino
+Huevos rellenos|200|10|3|16.5|160|40|huevo relleno
+Judías blancas con chorizo|160|8.5|15|7|300||alubia con chorizo;judia con chorizo;judion;alubia estofada
+Judías verdes con patatas|65|2|10|2|300||judia verde con patata
+Lacón a la gallega|180|19|6|9|180||lacon
+Langosta o bogavante|95|20|0.5|1.2|150||langosta;bogavante;cangrejo;centollo;buey mar;cigala;necora
+Leche merengada|95|3|15|2.5|200||
+Leche sin lactosa|46|3.3|4.8|1.6|200||
+Leche frita|230|5|32|9|100|50|
+Lentejas con arroz|130|6.5|22|1.8|300||
+Lomo embuchado|230|38|1|8|40||cana lomo;lomo curado
+Lomo saltado|150|10|13|6.5|350||
+Lubina a la plancha|125|20|0|5|180||lubina
+Macedonia de frutas|55|0.6|13|0.2|200||macedonia;fruta;ensalada fruta
+Magdalena|400|6|49|20|45|45|cupcake
+Manzana asada|85|0.3|21|0.2|180||manzana horno
+Melocotón en almíbar|75|0.5|18|0.1|150||melocoton almibar;pina almibar;fruta almibar
+Merengue|380|4|92|0|30||
+Milhojas|380|5|38|23|110||milhoja;hojaldre
+Mousse de chocolate|250|5|24|15|100||mousse
+Morcilla con arroz|290|9|20|19|80||morcilla arroz;morcilla burgos
+Mortadela|290|15|2|25|40|15|chopped;salami york
+Musaka|150|8|8|9.5|300||moussaka
+Nachos con queso|300|8|30|16.5|200||nacho con queso;nacho con guacamole;nacho queso
+Natillas|120|3.8|18|3.6|125||natilla
+Nectarina|44|1.1|10.5|0.3|150||
+Nuggets de pollo|270|15|16|16|110|18|nugget;nugget pollo
+Ñoquis|150|4|31|1|220||noqui;gnocchi
+Ostras|70|9|4.5|2|80|15|ostra
+Pan con tomate y aceite|230|6|33|8|80||pan con tomate;pa amb tomaquet;tostada con tomate;tostada con tomate y aceite;tostada con aceite y tomate;pan con aceite y tomate;pan con tomate y aceite;tostada tomate
+Pan de ajo|350|8|42|16.5|60||
+Pan de pita|275|9|55|1.2|60|60|pita
+Pan rallado|370|12|70|4.5|20||
+Panecillos tostados|390|11|73|5|20|10|picos;regana;cracker;colin;tostada mini
+Pancake con sirope|270|5|44|8|150||tortita con nata;tortita con sirope;tortita con chocolate;pancake;panqueque
+Papaya|43|0.5|10.8|0.3|200||
+Papas arrugadas con mojo|130|2|20|4.7|220||papa arrugada;papa arrugada con mojo;patata arrugada
+Papas rellenas|190|6|21|9|180||papa rellena;patata rellena
+Papilla de cereales|90|3|15|2|250||papilla;pure fruta;potito
+Paté|320|13|4|28|30||foie;sobrasada
+Pavo asado|170|29|0|6|180||pavo horno;pavo relleno
+Pescado en salsa verde|115|16|3|4|220||merluza salsa verde;merluza en salsa;merluza salsa;pescado en salsa;pescado salsa
+Pesto|480|5|6|49|30||salsa pesto
+Pasta al pesto|230|7|28|10|300||pasta pesto;espagueti pesto;macarron pesto;pasta con pesto;espagueti con pesto;macarron con pesto
+Pasta con atún|170|9|22|5|300||macarron con atun;espagueti con atun;pasta con atun y tomate;macarron con tomate y atun
+Pasta con gambas|170|9|22|5|300||espagueti con gamba;espagueti gamba;pasta con marisco;espagueti marinera
+Pasta con tomate|135|4.5|24|2.2|300||macarron con tomate;espagueti con tomate;pasta tomate
+Pasta rellena cocida|210|9|30|6|220||tortellini;tortelini
+Pastelitos hojaldrados|430|6|44|26|60|40|ensaimada;canutillo;canas chocolate;rosco;rosquilla;pestino
+Patatas a la riojana|120|4|13|6|350||patata riojana;patata con chorizo;patata a importancia
+Patatas alioli|230|2.5|16|17.5|200||patata alioli;patata ali oli
+Patatas gajo|210|3|28|9.5|150||patata gajo;patata deluxe;patata luxe
+Perdiz o codorniz|190|25|0|10|180|120|perdiz;codorniz
+Pez espada a la plancha|145|21|0|6.7|170||pez espada;emperador;pez espada plancha
+Pimientos del padrón fritos|95|2|5|7.5|120|8|pimiento padron
+Pimientos rellenos|150|8|11|8|250|80|pimiento relleno;piquillo relleno;pimiento relleno carne
+Pinchos morunos|200|22|1|12|150|75|pincho moruno;brocheta;brocheta pollo;pincho pollo
+Pistachos|560|20|28|45|25|0.7|pistacho
+Pizza barbacoa|275|13|31|11|250|380|
+Pizza margarita|240|10|32|8|250|330|pizza queso
+Plátano frito|210|1.3|34|8.5|150||tajada;tostones;patacon;maduro frito;platano macho frito;platano macho
+Poke|140|8|18|4|400||poke bowl;poke salmon;poke atun
+Pollo al ajillo|210|22|2|12.5|220||pollo ajillo
+Pollo al horno con patatas|170|14|9|8.5|400||pollo asado con patata;pollo horno con patata;pollo con patata al horno
+Pollo con almendras|165|14|7|9|300||pollo almendra;pollo limon;pollo agridulce;pollo chino
+Pollo en salsa|155|17|4|7.7|250||pollo salsa;pollo guisado;pollo chilindron;pollo pepitoria;pollo cerveza
+Pomelo|42|0.8|10.5|0.1|200||
+Polenta o puré de maíz|75|1.7|16|0.5|200||polenta;funche;grit
+Porridge de avena con leche|110|4.5|16|3|250||porridge;avena con leche
+Potaje de garbanzos con espinacas|120|6.5|14|4.2|350||potaje;garbanzo con espinaca;potaje garbanzo;potaje vigilia
+Puerros|61|1.5|14|0.3|120||puerro
+Puré de lentejas|100|6|14|2.2|300||pure lenteja;crema lenteja;pure garbanzo
+Pupusas|230|9|28|9|200|100|pupusa
+Quesadilla|290|12|25|16|180|90|quesadilla queso;quesadilla pollo
+Queso azul|350|21|2|29|30||roquefort;cabrales;gorgonzola
+Queso brie o camembert|330|20|0.5|27.5|30||brie;camembert
+Quiche|290|9|20|19|150||quiche lorraine
+Rabas o calamares fritos con alioli|280|12|16|19|180||calamar con alioli;puntilla;puntillita
+Rabo de toro|210|20|4|12.5|250||rabo toro
+Rábanos|16|0.7|3.4|0.1|50|10|rabano
+Ramen|95|5|11|3.5|500||sopa ramen
+Remolacha|43|1.6|9.6|0.2|100||
+Risotto|160|4|22|6|300||risotto seta;risotto champinon
+Rollitos de primavera|230|5|26|11.5|130|65|rollito primavera;rollito
+Roscón de Reyes|370|7|52|15|100||roscon;roscon reyes;panettone;panetone
+Roscón relleno de nata|360|5.5|40|19.5|140||roscon nata;roscon relleno;roscon con nata
+Sándwich vegetal|210|7|21|11|200||sandwich vegetal;sandwich atun;sandwich huevo
+Sándwich club|240|12|20|12.5|300||sandwich club;sandwich pollo;club sandwich
+Salpicón de marisco|100|11|4|4.5|180||salpicon
+Salsa césar o ranchera|450|2|6|47|25||salsa cesar;salsa ranchera;salsa yogur;salsa kebab;salsa rosa;vinagreta
+Salsa de soja|55|8|5|0|15||salsa soja;soja
+Salsa barbacoa|170|1|40|0.6|25||barbacoa
+Sardinas en lata|210|24|0|12.5|80||lata sardina;sardina lata;sardina en aceite;caballa lata;lata caballa;lata melva;melva
+Sardinas asadas|200|23|0|12|150|40|sardina plancha;espeto;espeto sardina;sardina asada
+Seitán|140|25|6|1.8|120||seitan
+Semillas de chía|486|17|42|31|15||chia;semilla;linaza;semilla lino;sesamo
+Setas a la plancha|55|3|4|3|150||seta plancha;champinon plancha;champinon ajillo;seta ajillo
+Sofrito de tomate|80|1.5|8|4.8|80||sofrito
+Solomillo al whisky|200|21|3|11|220||solomillo whisky
+Sopa de cebolla|65|2.5|7|3|300||sopa cebolla
+Sopa de marisco|60|6|4|2.2|300||sopa marisco;sopa pescado
+Sopa de ajo|85|3.5|8|4.3|300||sopa ajo;sopa castellana
+Sopa de cocido|50|2.5|7|1.4|300||sopa cocido
+Surimi o palitos de cangrejo|100|8|12|1.8|60|16|surimi;palito cangrejo;palito mar;gula
+Tabulé|130|3|17|5.5|200||tabule;ensalada cous cous
+Tallarines con pollo|160|9|19|5|350||tallarin con pollo;noodle con pollo;tallarin con verdura;tallarin chino;yakisoba;pad thai;wok;wok pollo
+Tamal|200|6|22|10|200|180|hallaca;humita
+Tarta de manzana|240|2.5|34|10.5|130||tarta manzana;pastel manzana;strudel
+Tarta de Santiago|450|11|40|28|90||tarta santiago;tarta almendra
+Ternera en salsa|165|18|4|8.5|250||ternera salsa;ragout;ragu;gulash
+Tiramisú|290|5|30|16.5|120||tiramisu
+Tortellini con nata|240|8|25|12|300||pasta con nata;macarron con nata;espagueti con nata;pasta cuatro queso;pasta 4 queso;macarron con queso;mac and cheese
+Tortillitas de camarones|290|8|27|16.5|100|35|tortillita camaron;tortilla camaron
+Trucha a la plancha|150|21|0|7|180||trucha
+Vermut|150|0|14|0|100||vermu;martini
+Vichyssoise|75|1.5|7|4.5|250||crema puerro
+Yuca frita|250|1.5|39|10|150||yuca
+Yogur líquido|75|2.8|12.5|1.5|180||yogur liquido;yogur bebible;bebida lactea
+Zarzuela de pescado|115|14|4|4.7|300||zarzuela;cazuela marisco;cazuela pescado;suquet
+Zumo de tomate|20|0.8|3.8|0.1|200||
+Zumo verde o batido de frutas|55|0.8|12.5|0.3|250||smoothie;batido fruta;zumo verde;batido fresa;batido platano;licuado
+Feijoada|150|9|11|8|350||
+Bandeja paisa|190|9|16|10|600||
+Pabellón criollo|160|9|18|6|500||pabellon
+Ají de gallina|165|11|9|9.5|350||aji gallina
+Ropa vieja|155|15|6|8|300||
+Milanesa napolitana|240|17|12|14|280||
+Asado argentino|270|25|0|19|250||asado;parrillada;parrillada carne;barbacoa carne;churrasco
+Dulce de leche|315|7|55|7.5|20||arequipe;cajeta
+Alfajor|400|6|58|16|50|50|
+Mate|2|0.2|0.3|0|250||
+Sancocho|85|6|9|2.7|450||ajiaco;sopa res;cazuela criolla
+Gallo pinto|150|5|26|3|250||arroz con frijol;arroz con habichuela;arroz con judia;moro cristiano
+Frijoles refritos|130|6|17|4|150||frijol refrito
+Chilaquiles|190|8|18|9.5|300||`.split('\n').map(l => { const [n, k, p, h, g, r, u, a] = l.split('|'); return {n, k: +k, p: +p, h: +h, g: +g, r: +r, u: +u || +r, a: a ? a.split(';') : []}; }).sort((a, b) => a.n.localeCompare(b.n, 'es'));
 
 const leer = (() => {
   const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   // Raíz sencilla: iguala singular y plural (tomate/tomates, nuez/nueces, pan/panes).
   const stem = w => w.length < 4 && w !== 'tes' ? w : w.replace(/s$/, '').replace(/z$/, 'c').replace(/e$/, '');
+  // Otras maneras de llamar a lo mismo según el país
+  const SAME = {papa: 'patata', palta: 'aguacat', durazno: 'melocoton', frutilla: 'fresa', banano: 'platano', camaron: 'gamba', choclo: 'maiz', poroto: 'judia', caraota: 'judia', habichuela: 'judia', frijol: 'judia', res: 'ternera', jitomat: 'tomat', manteca: 'mantequilla', ananas: 'pina', anana: 'pina', emparedado: 'sandwich', jugo: 'zumo', torta: 'tarta', hotdog: 'perrito'};
   const set = s => new Set(s.split(' '));
   const LINK = set('de del la el los las a al');
   const NUM = {un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, doce: 12, veinte: 20, medio: .5, media: .5, cuarto: .25, cuartos: .25};
@@ -228,7 +444,7 @@ const leer = (() => {
     const t = plain(s).replace(/(\d)[.,](\d)/g, '$1·$2').replace(/\bx(\d)/g, ' $1').replace(/½/g, ' 1/2 ').replace(/¼/g, ' 1/4 ').replace(/(\d)([a-z])/g, '$1 $2').replace(/[\n;+.()]/g, ' , ').replace(/,/g, ' , ');
     for (const w of t.split(/[^a-z0-9·/,]+/).filter(Boolean)) {
       if (LINK.has(w)) { if (w[0] === 'd') de = true; continue; }
-      out.push({w, s: stem(w), de}); de = false;
+      const k = stem(w); out.push({w, s: SAME[k] || k, de}); de = false;
     }
     return out;
   };
